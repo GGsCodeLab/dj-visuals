@@ -1,43 +1,44 @@
 # DJ Visuals
 
-Music-reactive visuals for your background screen while you DJ. It is one HTML file that runs in Google Chrome, with nothing to install. It listens to your music and follows the bass, beats and tempo. It calms down in breakdowns and switches look on drops.
+Visuals for your background screen that move with your music. Free, and nothing to install.
 
-## Start
+## How to run it
 
-1. Click **Code > Download ZIP** on this page and unzip it.
-2. Open `dj-visuals.html` in Chrome.
-3. Pick what it listens to:
-   - **System audio:** choose Entire Screen in Chrome's prompt and switch on system audio.
-   - **Input or mic:** your controller, audio interface or a microphone.
-   - **Silent demo:** a built-in beat, to preview the look.
-4. Move the window to your background screen and press **F** for fullscreen.
+1. **[Click here to download](https://github.com/GGsCodeLab/dj-visuals/archive/refs/heads/main.zip)**
+2. Open the downloaded ZIP so you get a normal folder. On Windows, right-click it and choose **Extract All**.
+3. Inside the folder, **double-click `dj-visuals.html`**. It opens in your browser.
+4. Click **Input or mic**, then press **Allow**.
+5. Play your music and press **F** for full screen.
 
-## Choosing a specific input
+That's it. No music handy? Click **Silent demo** to see it move.
 
-When the page is opened as a file, Chrome can hide the list of inputs and use your default one. To get the full list, run it from a local address. This needs Python 3.
+## Make it better
 
-- **Mac:** double-click `Start DJ Visuals.command`. If macOS blocks it, use the command below instead.
-- **Mac or Windows:** open a terminal in this folder, run `python3 -m http.server 8787 --bind 127.0.0.1` (on Windows, `py` instead of `python3`), then go to http://localhost:8787/dj-visuals.html
+- **Use the computer's sound instead of the mic:** click **System audio**, choose **Entire Screen**, and switch on the system audio option.
+- **Too calm or too wild?** Press the up or down arrow.
+- **Second screen:** drag the window there first, then press **F**.
 
-## Keys
-
-| Key | Action |
+| Key | What it does |
 |---|---|
 | Space | Next look |
 | C | New colours |
-| L | Lock this look |
-| Up / Down | Sensitivity |
-| F | Fullscreen |
-| B | Blackout |
-| S | Change source |
-| H | Show levels, BPM and keys |
+| L | Stay on this look |
+| Up / Down | More or less sensitive |
+| F | Full screen |
+| B | Black screen |
+| S | Change what it listens to |
+| H | Show all keys |
 
-## If nothing moves
+## Not working?
 
-- Your DJ software may be sending sound straight to the controller, where system audio capture can miss it. Press **S** and try another input or a mic.
-- On a Mac, allow Chrome under System Settings > Privacy & Security, for Microphone and for Screen & System Audio Recording.
-- Keep the window visible. Chrome pauses pages that are fully covered.
+- **It opens but can't hear anything:** open the same file in Google Chrome or Microsoft Edge, and press **Allow** when asked.
+- **System audio stays still:** your DJ software may be sending sound straight to your controller. Press **S** and use **Input or mic**.
+- **Still blocked on a Mac:** go to System Settings > Privacy & Security, and allow your browser under Microphone and under Screen & System Audio Recording.
+- **It freezes:** keep the window visible. Browsers pause pages that are fully covered.
+- **You want to pick your controller from a list:** on a Mac, double-click `Start DJ Visuals.command`. On any computer with Python, open a terminal in the folder, run `python3 -m http.server 8787 --bind 127.0.0.1` (on Windows, `py` instead of `python3`), and go to http://localhost:8787/dj-visuals.html
 
-The audio is processed on your computer. The page does not record it or send it anywhere.
+## Good to know
 
-**Flashing lights:** the visuals pulse with the beat and may affect people with photosensitive epilepsy.
+- Your sound stays on your computer. Nothing is recorded or uploaded.
+- **Flashing lights:** the visuals pulse with the beat and may affect people with photosensitive epilepsy.
+- Free to use, change and share under the [MIT License](LICENSE).

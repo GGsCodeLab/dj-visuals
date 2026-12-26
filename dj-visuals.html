@@ -47,7 +47,7 @@
 <main id="menu"><div class="inner">
   <h1>Pick what the visuals listen to</h1>
   <p id="msg" role="status"></p>
-  <button class="src" id="bSys"><b>System audio</b><span>Everything the Mac is playing. In Chrome's prompt, choose Entire Screen and switch on system audio.</span></button>
+  <button class="src" id="bSys"><b>System audio</b><span>Everything the Mac is playing. When asked, choose Entire Screen and switch on system audio.</span></button>
   <button class="src" id="bIn"><b>Input or mic</b><span>The DDJ-FLX4, an audio interface, or a microphone in the room.</span></button>
   <div id="devices" hidden><select id="sel" aria-label="Audio input"></select><button class="go" id="bGo">Use this input</button></div>
   <button class="src" id="bDemo"><b>Silent demo</b><span>A built-in beat with a breakdown and a drop, to preview the look.</span></button>
@@ -112,7 +112,7 @@ function watch(track){
 }
 const RAW={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
 async function useSystem(){
-  if(!navigator.mediaDevices?.getDisplayMedia) throw Error('This browser cannot capture system audio. Open this file in Chrome.');
+  if(!navigator.mediaDevices?.getDisplayMedia) throw Error('This browser can\'t listen to system audio. Try Input or mic, or open this file in Chrome or Edge.');
   const st=await navigator.mediaDevices.getDisplayMedia({ video:{displaySurface:'monitor',frameRate:1}, audio:{...RAW,suppressLocalAudioPlayback:false},
     systemAudio:'include', monitorTypeSurfaces:'include', selfBrowserSurface:'exclude' });
   const a=st.getAudioTracks()[0];
@@ -124,10 +124,10 @@ async function useSystem(){
   st.getTracks().forEach(watch);
 }
 async function listInputs(){
-  if(!navigator.mediaDevices?.getUserMedia) throw Error('This browser cannot open audio inputs. Open this file in Chrome.');
+  if(!navigator.mediaDevices?.getUserMedia) throw Error('This browser can\'t listen to a mic from here. Open this file in Chrome or Edge.');
   const t=await navigator.mediaDevices.getUserMedia({audio:RAW});
   const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput'&&x.deviceId!=='default'&&x.deviceId!=='communications'&&x.deviceId);
-  if(!d.length){ // Opened as a file, Chrome hides the device list: use the input it just granted.
+  if(!d.length){ // Opened as a file, the browser may hide the device list: use the input it just granted.
     const c=await audioCtx(), k=t.getAudioTracks()[0];
     await attach(c.createMediaStreamSource(t),'input',k.label||'your default input',t); watch(k); return;
   }
@@ -415,7 +415,7 @@ function target(w,h){const t=tex(w,h,G.fmt,G.type,gl.CLAMP_TO_EDGE,gl.CLAMP_TO_E
   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f,w,h};}
 function initGL(){
   gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});
-  if(!gl) throw Error('WebGL 2 is off in this browser. Turn on graphics acceleration in Chrome settings.');
+  if(!gl) throw Error('WebGL 2 is off in this browser. Turn on graphics acceleration in your browser settings.');
   const hdr=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');
   G={fmt:hdr?gl.RGBA16F:gl.RGBA8,type:hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,rt:null};
   gl.bindVertexArray(gl.createVertexArray());
@@ -520,7 +520,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&A.kind){k
 let idleT; function active(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if($('menu').hidden)document.body.classList.add('idle');},2000);}
 addEventListener('mousemove',active); active();
 async function run(fn,btn){$('msg').textContent='';btn.disabled=true;try{await fn();}catch(e){
-  $('msg').textContent=e.name==='NotAllowedError'?'Chrome was not given access. Try again and allow it. If no prompt appears, check Chrome under System Settings, Privacy & Security.':e.name==='NotFoundError'?'No audio input was found.':e.message;}btn.disabled=false;}
+  $('msg').textContent=e.name==='NotAllowedError'?'The browser was not given access. Try again and press Allow. If nothing pops up, allow your browser in your computer\'s privacy settings.':e.name==='NotFoundError'?'No audio input was found.':e.message;}btn.disabled=false;}
 $('bSys').onclick=e=>run(useSystem,e.currentTarget); $('bIn').onclick=e=>run(listInputs,e.currentTarget);
 $('bGo').onclick=e=>run(useInput,e.currentTarget); $('bDemo').onclick=e=>run(()=>useDemo(),e.currentTarget);
 function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>toast('Fullscreen was blocked'));}
