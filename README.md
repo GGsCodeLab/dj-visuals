@@ -1,6 +1,6 @@
-# DJ Visuals
+# DJ Visuals: free music visualizer for DJs
 
-Visuals for your background screen that move with your music. Free, and nothing to install.
+Free, music-reactive visuals for the screen behind your DJ setup. They listen to your music and move with the beat, live. It's one HTML file that opens in your browser, with nothing to install.
 
 ## How to run it
 
@@ -36,6 +36,15 @@ That's it. No music handy? Click **Silent demo** to see it move.
 - **Still blocked on a Mac:** go to System Settings > Privacy & Security, and allow your browser under Microphone and under Screen & System Audio Recording.
 - **It freezes:** keep the window visible. Browsers pause pages that are fully covered.
 - **You want to pick your controller from a list:** on a Mac, double-click `Start DJ Visuals.command`. On any computer with Python, open a terminal in the folder, run `python3 -m http.server 8787 --bind 127.0.0.1` (on Windows, `py` instead of `python3`), and go to http://localhost:8787/dj-visuals.html
+
+## What people use it for
+
+- **DJ sets and live streams:** a live background for a TV, projector or LED wall behind the decks.
+- **House parties, weddings and club nights:** beat-synced party visuals from any laptop.
+- **DJ reels and videos:** an audio-reactive background for Instagram, TikTok and YouTube.
+- **Any DJ software:** it listens to sound, so it doesn't need a plugin for rekordbox, Serato, Traktor, VirtualDJ or djay.
+
+It's a free, open source VJ tool and audio visualizer, made with HTML, JavaScript and WebGL.
 
 ## Good to know
 
